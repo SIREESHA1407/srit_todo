@@ -1,0 +1,32 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{% if object %}Edit task{% else %}Add task{% endif %} | TaskFlow{% endblock %}
+
+{% block content %}
+<section class="form-shell">
+    <div class="form-heading">
+        <p class="eyebrow">Task details</p>
+        <h1>{% if object %}Edit task{% else %}Create a task{% endif %}</h1>
+        <p>{% if object %}Update the details below.{% else %}Add a clear goal and an optional deadline.{% endif %}</p>
+    </div>
+
+    <form method="post" class="task-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+        <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Save task</button>
+            <a class="secondary-button" href="{% url 'task-list' %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

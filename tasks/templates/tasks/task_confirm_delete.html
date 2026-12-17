@@ -1,0 +1,16 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}Delete task | TaskFlow{% endblock %}
+
+{% block content %}
+<section class="delete-shell">
+    <div class="delete-icon">!</div>
+    <h1>Delete this task?</h1>
+    <p><strong>{{ object.title }}</strong> will be permanently removed.</p>
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="danger-button">Yes, delete</button>
+        <a class="secondary-button" href="{% url 'task-list' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

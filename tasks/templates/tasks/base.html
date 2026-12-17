@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}TaskFlow{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tasks/css/tasks.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'task-list' %}">
+            <span class="brand-mark">T</span>
+            <span>TaskFlow</span>
+        </a>
+        <a class="header-action" href="{% url 'task-add' %}">+ New task</a>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

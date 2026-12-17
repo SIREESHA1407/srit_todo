@@ -1,0 +1,61 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}My Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>My tasks</h1>
+    </div>
+    <a class="primary-button" href="{% url 'task-add' %}">
+        <span>+</span> Add task
+    </a>
+</section>
+
+<section class="stats">
+    <article>
+        <p>Total tasks</p>
+        <strong>{{ tasks|length }}</strong>
+    </article>
+    <article>
+        <p>In progress</p>
+        <strong>{{ open_count }}</strong>
+    </article>
+    <article>
+        <p>Completed</p>
+        <strong>{{ completed_count }}</strong>
+    </article>
+</section>
+
+{% if tasks %}
+<section class="task-grid">
+    {% for task in tasks %}
+    <article class="task-card {% if task.completed %}completed{% endif %}">
+        <div class="card-top">
+            <span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+            <div class="card-actions">
+                <a href="{% url 'task-edit' task.pk %}" aria-label="Edit {{ task.title }}">Edit</a>
+                <a class="delete-link" href="{% url 'task-delete' task.pk %}" aria-label="Delete {{ task.title }}">Delete</a>
+            </div>
+        </div>
+        <h2>{{ task.title }}</h2>
+        {% if task.description %}
+        <p class="description">{{ task.description }}</p>
+        {% endif %}
+        <div class="card-footer">
+            <span>Due {{ task.due_date|default:"No date" }}</span>
+            <span class="status">{% if task.completed %}Completed{% else %}Open{% endif %}</span>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<section class="empty-state">
+    <div class="empty-icon">✓</div>
+    <h2>Your task list is empty</h2>
+    <p>Create a task and start organizing your day.</p>
+    <a class="primary-button" href="{% url 'task-add' %}">Create your first task</a>
+</section>
+{% endif %}
+{% endblock %}
